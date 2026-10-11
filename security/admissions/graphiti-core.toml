@@ -15,4 +15,4 @@ transitive = 15
 native_build = false
 security_history = "No unfixed advisories, but a short history and a small maintainer count."
 review_by = 2027-02-06
-notes = "Drags in openai, numpy, requests, tqdm and posthog — a telemetry SDK a consumer did not ask for. Reviewed early, in six months rather than twelve, because of that."
+notes = "The October 2026 lock refresh moves the optional graphiti transport from httpx to httpx2, already admitted through MCP; no transport moves into the base install. The removed aiohttp chain and tqdm reduce inherited packages. Graphiti remains optional and protocol-isolated; revisit its telemetry and dependency footprint at the existing six-month review."

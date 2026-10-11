@@ -362,21 +362,19 @@ class TestA2AExecution:
                     supported_protocol_bindings=["JSONRPC"],
                 )
             ).create(public_card)
-            # a2aproject/a2a-python#1158 removes the protobuf descriptor warning.
-            with pytest.warns(DeprecationWarning, match=r"label\(\) is deprecated"):
-                responses = [
-                    response
-                    async for response in client.send_message(
-                        SendMessageRequest(
-                            message=Message(
-                                message_id="message-http-1",
-                                role=Role.ROLE_USER,
-                                parts=[Part(text="Plan one day in Melbourne.")],
-                            )
+            responses = [
+                response
+                async for response in client.send_message(
+                    SendMessageRequest(
+                        message=Message(
+                            message_id="message-http-1",
+                            role=Role.ROLE_USER,
+                            parts=[Part(text="Plan one day in Melbourne.")],
                         )
                     )
-                ]
-            await client.close()
+                )
+            ]
+        await client.close()
 
         assert len(responses) == 1
         assert responses[0].task.status.state == TaskState.TASK_STATE_COMPLETED
