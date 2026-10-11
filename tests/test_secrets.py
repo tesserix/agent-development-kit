@@ -205,11 +205,27 @@ class TestCaching:
         assert inner.calls == 1
 
     async def test_different_references_still_fetch_in_parallel(self) -> None:
-        inner = _Counting(delay=0.05)
+        all_started = asyncio.Event()
+        release = asyncio.Event()
+        started: set[str] = set()
+
+        class BlockingResolver(_Counting):
+            async def resolve(self, ref: SecretRef) -> SecretStr:
+                started.add(ref.name)
+                if len(started) == 4:
+                    all_started.set()
+                await release.wait()
+                return await super().resolve(ref)
+
+        inner = BlockingResolver()
         cache = self._cache(inner)
-        started = asyncio.get_running_loop().time()
-        await asyncio.gather(*(cache.resolve(SecretRef(name=f"k{n}")) for n in range(4)))
-        assert asyncio.get_running_loop().time() - started < 0.15
+        async with asyncio.timeout(5), asyncio.TaskGroup() as tasks:
+            for n in range(4):
+                tasks.create_task(cache.resolve(SecretRef(name=f"k{n}")))
+            await all_started.wait()
+            release.set()
+        assert inner.calls == 4
+        assert cache.cached == 4
 
     async def test_invalidating_one_reference_refetches_only_that_one(self) -> None:
         inner = _Counting()
