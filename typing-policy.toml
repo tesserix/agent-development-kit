@@ -65,7 +65,7 @@ runtime until the tool registry story owns it. A tool's arguments stay `Any` aft
 they are a JSON object — but the declaration and result types become real.
 """
 owner = "@sam123ben"
-review_by = 2026-11-07
+review_by = 2027-03-22
 
 [[any]]
 symbol = "tesserix_adk.core.protocols.KeyValueStore"
@@ -201,7 +201,7 @@ kind = "provisional"
 removed_by = "#130"
 reason = "Mirrors ToolRegistry, and gains the real types when that protocol does."
 owner = "@sam123ben"
-review_by = 2026-11-07
+review_by = 2027-03-22
 
 [[any]]
 symbol = "tesserix_adk.testing.spy.ToolSpy"
@@ -209,7 +209,7 @@ kind = "provisional"
 removed_by = "#130"
 reason = "Wraps a ToolRegistry and forwards its signature, so it gains the real types when that protocol does."
 owner = "@sam123ben"
-review_by = 2026-11-07
+review_by = 2027-03-22
 
 [[any]]
 symbol = "tesserix_adk.testing.spy.failing_tool"
