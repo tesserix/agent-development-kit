@@ -8,6 +8,13 @@ the stability decision behind it. The `api-surface` CI job stays red until it do
 
 ## [Unreleased]
 
+## 0.54.2
+
+### Fixed
+
+- **security**: upgrade vulnerable locked dependencies (#331)
+- **security**: keep resolved secrets out of example logs (#323)
+
 ## 0.54.1
 
 ### Fixed
