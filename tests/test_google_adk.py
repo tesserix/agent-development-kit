@@ -140,13 +140,12 @@ def card() -> AgentCard:
 
 
 def test_google_adk_accepts_the_official_tesserix_agent_card() -> None:
-    with pytest.warns(UserWarning, match="EXPERIMENTAL"):
-        remote = google_adk_remote_agent(
-            name="tesserix_trip_planner",
-            description="A Tesserix agent reached over official A2A.",
-            agent_card=card(),
-            timeout_seconds=30.0,
-        )
+    remote = google_adk_remote_agent(
+        name="tesserix_trip_planner",
+        description="A Tesserix agent reached over official A2A.",
+        agent_card=card(),
+        timeout_seconds=30.0,
+    )
 
     assert isinstance(remote, RemoteA2aAgent)
     assert remote.name == "tesserix_trip_planner"

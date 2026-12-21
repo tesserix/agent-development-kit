@@ -257,7 +257,8 @@ class TestRecorder:
             )
         )
         expected = "Basic " + base64.b64encode(b"pk-lf-1:sk-lf-2").decode()
-        assert getattr(exporter, "_headers")["Authorization"] == expected  # noqa: B009
+        headers = getattr(getattr(exporter, "_client"), "_headers")  # noqa: B009
+        assert headers["authorization"] == expected
 
 
 class TestInstallation:
